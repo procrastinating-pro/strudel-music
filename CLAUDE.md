@@ -47,6 +47,8 @@ nuty, perkusja, brzmienia, build-up, aranżacja.
   użyć w kilku instrumentach.
 - Całość gra jedno `$: arrange([takty, stack(...)], ...)`. Sekcje po 8 taktów,
   bo automatyka build-upu (`.slow(8)`, maska `gap`) zakłada tę długość.
+- Utwór pod sesje RPG może mieć przełącznik scen (`SCENA`, wzór: 02). Wtedy na końcu
+  jest `$: sceny[SCENA]`, a każda scena to osobne `arrange(...)`.
 - Warstwy grające razem muszą mieć zgodną harmonię. Breakdown w 01 ma własne
   akordy (`jpChords`, `jpRoots`), więc nie łącz go z `chords` i `roots`.
 
