@@ -221,14 +221,19 @@ const sceny = {
   tajemnica: arrange([8, tajemnica], [8, stack(mystPad, mystDust)]),
   // krotka fanfara, potem spokojne tlo
   zwyciestwo: arrange([4, fanfara], [28, odpoczynek]),
-  // 64 takty, 2:40
+  // 96 taktow, 4:00, wszystko w 96 BPM
   calosc: arrange(
     [8, odpoczynek],
+    [8, karczma],
     [8, podrozLekka],
     [8, stack(podroz, lead)],
+    [8, tajemnica],
     [8, skradanie],
     [8, walkaLekka],
     [8, walka],
+    [4, bossWstep],
+    [8, boss],
+    [4, fanfara],
     [8, stack(podroz, lead)],
     [8, odpoczynek]
   )
