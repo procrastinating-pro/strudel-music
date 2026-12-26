@@ -9,6 +9,7 @@ bez build stepu, bez zależności.
 - Odpowiedzi, README i komentarze po polsku. Komentarze w `.js` bez polskich znaków.
 - Tylko oryginalne kompozycje. Inspiracja gatunkiem lub klimatem jest w porządku,
   przepisywanie melodii i aranżacji cudzych utworów nie.
+- W nowych utworach nie używaj pianina (`piano`, `gm_piano`, `gm_epiano*`).
 - Nie opisuj partii jako „prawa ręka” / „lewa ręka”. Używaj ról: melodia, akordy, bas.
 
 ## Struktura i nazwy
