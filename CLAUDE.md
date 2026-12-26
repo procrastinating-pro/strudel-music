@@ -37,7 +37,8 @@ tempa, tonacji lub długości także tabelę w głównym README.
 
 ## Budowa pliku utworu
 
-Kolejność: nagłówek (`// NN - Tytul | gatunek | BPM | tonacja`), `setcpm(BPM/4)`,
+Kolejność: nagłówek (`// NN - Tytul | gatunek | BPM | tonacja`, a pod nim `@title`,
+`@by procrastinating-pro` i `@license CC BY 4.0`), `setcpm(BPM/4)`,
 nuty, perkusja, brzmienia, build-up, aranżacja.
 
 - Jeden cykl = jeden takt 4/4. Melodie zapisuj na siatce 16 kroków na takt;

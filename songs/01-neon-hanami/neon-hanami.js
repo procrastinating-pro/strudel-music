@@ -1,4 +1,7 @@
 // 01 - Neon Hanami | festival house | 126 BPM | d-moll
+// @title Neon Hanami
+// @by procrastinating-pro
+// @license CC BY 4.0
 // Wklej na strudel.cc: Ctrl+Enter = graj, Ctrl+. = stop
 
 setcpm(126/4) // tempo: BPM / 4
