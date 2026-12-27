@@ -46,9 +46,23 @@ mini.miniAllStrings();
 globalThis.setcpm = () => {};
 let pat;
 core.Pattern.prototype.p = function () { pat = this; return this; }; // lapie `$:`
-await core.evaluate(code, transpiler);
+// wywolywane tuz przed `$: sceny[SCENA]`
+let unknown;
+globalThis.checkScena = (name, sceny) => {
+  if (Object.hasOwn(sceny, name)) return;
+  unknown = `${file}: nieznana scena '${name}', dostepne: ${Object.keys(sceny).join(', ')}`;
+  throw new Error(unknown);
+};
+code = code.replace(/^\$: sceny\[SCENA\]/m, (line) => `checkScena(SCENA, sceny)\n${line}`);
+try {
+  await core.evaluate(code, transpiler);
+} catch (err) {
+  if (!unknown) throw err;
+  console.error(unknown);
+  process.exit(1);
+}
 if (!pat) {
-  console.error(`${file}: nic nie gra (brak $: albo nieznana scena)`);
+  console.error(`${file}: nic nie gra (brak $:)`);
   process.exit(1);
 }
 
