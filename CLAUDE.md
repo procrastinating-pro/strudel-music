@@ -77,34 +77,11 @@ orbity 2 i 3 przez `duckorbit("2:3")`:
 ## Sprawdzanie
 
 - `node --check plik.js` łapie tylko błędy składni JavaScriptu.
-- Pełniejszy test wypisuje, które dźwięki i orbity grają w kolejnych taktach;
-  porównaj wynik z tabelą sekcji. W katalogu tymczasowym poza repo uruchom
-  `npm init -y && npm i @strudel/core @strudel/mini @strudel/transpiler`
-  i zapisz tam `check.mjs`:
-
-  ```js
-  // node check.mjs <plik.js> <liczba taktow> [scena]
-  import { readFileSync } from 'node:fs';
-  import * as core from '@strudel/core';
-  import * as mini from '@strudel/mini';
-  import { transpiler } from '@strudel/transpiler';
-  const [file, bars, scene] = process.argv.slice(2);
-  await core.evalScope(core, mini);
-  mini.miniAllStrings();
-  globalThis.setcpm = () => {};
-  let pat;
-  core.Pattern.prototype.p = function () { pat = this; return this; }; // lapie `$:`
-  let code = readFileSync(file, 'utf8');
-  if (scene) code = code.replace(/const SCENA = '.*'/, `const SCENA = '${scene}'`);
-  await core.evaluate(code, transpiler);
-  for (let c = 0; c < +bars; c += 4) {
-    const names = pat.queryArc(c, c + 4).filter((h) => h.hasOnset())
-      .map((h) => `${h.value.s}@${h.value.orbit ?? 1}`);
-    console.log(`${c + 1}-${c + 4}:`, [...new Set(names)].join(' '));
-  }
-  ```
-
-  Komunikat `cannot use window: not in browser?` jest niegroźny.
+- `node scripts/check.mjs <plik.js> <liczba taktów> [scena]` wypisuje, które
+  dźwięki i orbity grają w kolejnych taktach; porównaj wynik z tabelą sekcji, np.
+  `node scripts/check.mjs songs/02-crooked-lantern/crooked-lantern.js 24 walka`.
+  Pakiety Strudela instaluje przy pierwszym uruchomieniu w `~/.cache/strudel-check`,
+  poza repo. Komunikat `cannot use window: not in browser?` jest niegroźny.
 - Żaden z tych testów nie ocenia dźwięku. Mów wprost, że miks trzeba
   sprawdzić na słuch.
 
